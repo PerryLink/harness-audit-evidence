@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/harness-audit-evidence/schema/seal-0.1.schema.json",
+  "title": "Harness Audit Evidence seal 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_id", "record_count", "chain_head", "merkle_root", "manifest_sha256", "created_at", "signature"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "pack_id": { "type": "string" },
+    "record_count": { "type": "integer", "minimum": 0 },
+    "chain_head": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      ]
+    },
+    "merkle_root": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "manifest_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "signature": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alg", "key_id", "fingerprint", "signed_fields", "signed_payload", "value", "note"],
+          "properties": {
+            "alg": { "enum": ["ed25519", "hmac-sha256"] },
+            "key_id": { "type": "string" },
+            "fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "signed_fields": {
+              "const": ["pack_id", "schema_version", "record_count", "chain_head", "manifest_sha256", "created_at"]
+            },
+            "signed_payload": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "value": { "type": "string", "minLength": 1 },
+            "note": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

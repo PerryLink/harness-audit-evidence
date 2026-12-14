@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/harness-audit-evidence/schema/redaction-0.1.schema.json",
+  "title": "Harness Audit Evidence redaction receipt 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_id", "generated_at", "policy", "content", "zero_content", "labels", "counts", "applied_rules", "salt", "note"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "pack_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": ["string", "null"] },
+        "description": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "content": { "const": "none" },
+    "zero_content": { "const": true },
+    "labels": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records", "redacted_records", "fields_removed", "fields_hashed", "policy_markers_added"],
+      "properties": {
+        "records": { "type": "integer", "minimum": 0 },
+        "redacted_records": { "type": "integer", "minimum": 0 },
+        "fields_removed": { "type": "integer", "minimum": 0 },
+        "fields_hashed": { "type": "integer", "minimum": 0 },
+        "policy_markers_added": { "type": "integer", "minimum": 0 },
+        "record_fields_removed": { "type": "integer", "minimum": 0 },
+        "record_fields_hashed": { "type": "integer", "minimum": 0 },
+        "metadata_fields_removed": { "type": "integer", "minimum": 0 },
+        "metadata_fields_hashed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "applied_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scope", "field", "action", "matched", "removed", "hashed"],
+        "properties": {
+          "scope": { "enum": ["record", "manifest", "coverage"] },
+          "field": { "type": "string" },
+          "action": { "enum": ["remove", "hash"] },
+          "matched": { "type": "integer", "minimum": 0 },
+          "removed": { "type": "integer", "minimum": 0 },
+          "hashed": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "record_policy_marker": { "type": "string" },
+    "salt": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^base64:" }
+      ]
+    },
+    "derived_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pack_id", "manifest_sha256", "seal_sha256", "evidence_sha256", "chain_head", "record_count"],
+      "properties": {
+        "pack_id": { "type": "string" },
+        "manifest_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "seal_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "evidence_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "chain_head": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "record_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "note": { "type": "string" }
+  }
+}

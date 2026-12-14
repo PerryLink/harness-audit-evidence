@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Audit Evidence — control mapping</title>
+<style>
+:root { color-scheme: light; --ink:#17212b; --muted:#586575; --line:#d9e0e8; --bg:#f5f7fa; --card:#ffffff; --accent:#1f5f8b; --warn:#7a4a00; --warnbg:#fff5df; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:32px 20px 56px; }
+h1 { margin:4px 0 6px; font-size:30px; letter-spacing:-0.02em; }
+h2 { margin:32px 0 10px; font-size:19px; }
+.kicker { margin:0; color:var(--accent); font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; }
+.sub { margin:0 0 20px; color:var(--muted); }
+.caveat { background:var(--warnbg); border:1px solid #e5c382; color:var(--warn); padding:14px 16px; border-radius:8px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0 6px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+.card .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; }
+.card .value { font-size:24px; font-weight:700; margin-top:2px; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+dt { color:var(--muted); }
+dd { margin:0; overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+th { background:#eef2f6; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+tr:last-child td { border-bottom:none; }
+.title { margin-top:4px; font-weight:600; }
+.refs { margin-top:6px; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+code { font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; }
+.status { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-size:12px; white-space:nowrap; }
+.coverage-satisfied { border-color:#9cc7a3; background:#edf8ef; }
+.coverage-partial { border-color:#e5c382; background:#fff5df; }
+.coverage-not-covered { border-color:#e0a3a3; background:#fdf0f0; }
+footer { margin-top:28px; color:var(--muted); font-size:12px; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Harness Audit Evidence</p>
+<h1>Control mapping report</h1>
+<p class="sub">等保 2.0 三级 - evidence mapping template · template <code>mappings/ens-l3.yaml</code> · generated 2026-12-14T00:00:00.000Z</p>
+</header>
+<section class="caveat">
+<strong>Evidence coverage only.</strong> This report maps pack records to template rows. It is evidence coverage only and is not an audit opinion, certification, or compliance determination. A row labelled &quot;satisfied&quot; only means that matching evidence records were found for the template row; it is not a compliance result.
+</section>
+<section>
+<h2>Pack and verification</h2>
+<dl>
+<dt>Pack</dt><dd><code>hae-synthetic-mini-0001</code></dd>
+<dt>Records</dt><dd>33</dd>
+<dt>Manifest sha256</dt><dd><code>sha256:c2c80baf8cf942ff88f0290e450076dfd7a86882063121bc3b44badd718d66ad</code></dd>
+<dt>Chain head</dt><dd><code>sha256:992ae041682bc0321f64abdd6951b1e096b2c1cc21e1ba9e935f352d912440d5</code></dd>
+<dt>Verification</dt><dd>ok (exit 0)</dd>
+<dt>Signature</dt><dd>ed25519 / embedded-public-key</dd>
+</dl>
+</section>
+<section>
+<h2>Summary</h2>
+<div class="cards">
+<div class="card"><div class="label">Controls</div><div class="value">9</div></div>
+<div class="card"><div class="label">Evidence satisfied</div><div class="value">0</div></div>
+<div class="card"><div class="label">Partial</div><div class="value">9</div></div>
+<div class="card"><div class="label">Not covered</div><div class="value">0</div></div>
+</div>
+</section>
+<section>
+<h2>Control rows</h2>
+<table>
+<thead><tr><th>Control</th><th>Citation</th><th>Template evidence</th><th>Coverage</th><th>Matched evidence</th><th>Gap</th></tr></thead>
+<tbody>
+<tr>
+        <td><code>ENS-L3-AUDIT-01</code><div class="title">Audit records and centralized monitoring</div></td>
+        <td>等保 2.0 三级 - security computing environment / security audit; security management center / centralized control (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>27+<div class="refs"><code>#1</code> session / auth.login<br><code>#2</code> approval / review.approve<br><code>#3</code> credential / connection.credential_set<br><code>#4</code> upload / data.upload<br><code>#5</code> plugin / package.publish<br><code>#6</code> config / settings.update<br><code>#7</code> session / auth.login_failed<br><code>#8</code> config / token.create<br><code>#9</code> config / role.update<br><code>#10</code> config / user.create</div><div class="refs"></div></td>
+        <td>dsh-ee audit covers the control plane only; host activity needs DSH session logs or a host audit log source.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-AUDIT-02</code><div class="title">Record integrity, retention and anti-tamper evidence</div></td>
+        <td>等保 2.0 三级 - security audit protection and backup; data backup and recovery (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>0<div class="refs"></div><div class="refs"><code>seal.json</code><br><code>seal.json#signature</code><br><code>coverage.json</code></div></td>
+        <td>No WORM storage or external anchor is provided; retention is operator policy and deletion of a whole pack is outside the hash chain.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-IAM-01</code><div class="title">Identity authentication and access control</div></td>
+        <td>等保 2.0 三级 - identity authentication and access control (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>5<div class="refs"><code>#1</code> session / auth.login<br><code>#7</code> session / auth.login_failed<br><code>#8</code> config / token.create<br><code>#9</code> config / role.update<br><code>#10</code> config / user.create</div><div class="refs"></div></td>
+        <td>Covers the dsh-ee control plane only; local single-owner DSH identity, IdP and MFA evidence are not included.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-ACCESS-02</code><div class="title">Approval and separation of duties</div></td>
+        <td>等保 2.0 三级 - access control (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>6<div class="refs"><code>#2</code> approval / review.approve<br><code>#12</code> approval / approval.asked<br><code>#13</code> approval / approval.decided<br><code>#20</code> approval / approval.asked<br><code>#21</code> approval / approval.decided<br><code>#27</code> approval / approval.decided</div><div class="refs"></div></td>
+        <td>Shows that an ask/decision pair was recorded, not that a dual-person or mandatory review policy was enforced.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-TOOL-01</code><div class="title">Tool invocation and sandbox evidence</div></td>
+        <td>等保 2.0 三级 - intrusion prevention and security audit (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>7<div class="refs"><code>#15</code> tool / tool.call<br><code>#17</code> sandbox / sandbox.denied<br><code>#18</code> sandbox / sandbox.mode<br><code>#19</code> tool / command.run<br><code>#22</code> tool / tool.call<br><code>#25</code> tool / tool.call<br><code>#33</code> sandbox / sandbox.policy</div><div class="refs"></div></td>
+        <td>No dedicated sandbox-denial event; sandbox.denied is derived from a tool/result text marker and cannot show enforcement.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-SUPPLY-01</code><div class="title">Plugin and supply-chain change evidence</div></td>
+        <td>等保 2.0 三级 - supply chain and change management (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>3<div class="refs"><code>#5</code> plugin / package.publish<br><code>#28</code> plugin / plugin.present<br><code>#29</code> plugin / plugin.present</div><div class="refs"></div></td>
+        <td>DSH has no installation audit stream in v0.1; host snapshot plugin records and dsh-ee registry actions are point-in-time, not an install log.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-CRED-01</code><div class="title">Credential and key reference evidence</div></td>
+        <td>等保 2.0 三级 - identity authentication, access control and data protection (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>3<div class="refs"><code>#3</code> credential / connection.credential_set<br><code>#30</code> credential / credential.ref<br><code>#31</code> credential / credential.ref</div><div class="refs"></div></td>
+        <td>Credential values are never collected and per-use events are not available in v0.1.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-EGRESS-01</code><div class="title">Data upload and egress evidence</div></td>
+        <td>等保 2.0 三级 - boundary protection and data confidentiality (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>3<div class="refs"><code>#4</code> upload / data.upload<br><code>#24</code> upload / upload.delivery-accepted<br><code>#32</code> upload / upload.config</div><div class="refs"></div></td>
+        <td>Only declared upload channels are covered; OS-level egress needs endpoint or network telemetry.</td>
+      </tr>
+<tr>
+        <td><code>ENS-L3-CONFIG-01</code><div class="title">Configuration management and incident handling evidence</div></td>
+        <td>等保 2.0 三级 - configuration management and incident response (identifier and short paraphrase only)</td>
+        <td><span class="status">partial</span></td>
+        <td><span class="status coverage-partial">partial</span></td>
+        <td>4<div class="refs"><code>#6</code> config / settings.update<br><code>#8</code> config / token.create<br><code>#9</code> config / role.update<br><code>#10</code> config / user.create</div><div class="refs"></div></td>
+        <td>Provides evidence records and gap reporting only; it does not replace policies, SOPs or incident handling.</td>
+      </tr>
+</tbody>
+</table>
+</section>
+<footer>
+<p>Template: 0.1 · CC-BY-4.0 · Harness Audit Evidence by PerryLink, CC-BY-4.0.</p>
+<p>Only control-domain identifiers and short paraphrases are included; no standard text is reproduced. This is an evidence-coverage template, not an audit opinion or certification.</p>
+<p>This HTML report and controls.csv are derived artifacts; they are not part of the sealed evidence pack. The pack remains the authoritative evidence. Source pack: <code>hae-synthetic-mini-0001</code>.</p>
+</footer>
+</main>
+</body>
+</html>

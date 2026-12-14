@@ -1,0 +1,4 @@
+{"type":"session","version":4,"id":"sess-synthetic-unpaired","createdAt":1796202000000,"cwd":"SYNTHETIC-CWD-DO-NOT-COPY","isSeeded":false,"delegationDepth":0}
+{"type":"approval/asked","seq":1,"time":1796202060000,"data":{"id":"ask-unpaired-1","toolName":"bash","callId":"call-unpaired-1","reason":"SYNTHETIC-APPROVAL-REASON-DO-NOT-COPY"}}
+{"type":"tool/call","seq":2,"time":1796202120000,"data":{"turn":1,"step":1,"callId":"call-unpaired-2","name":"bash","arguments":"{\"command\":\"echo SYNTHETIC-ARGUMENTS-DO-NOT-COPY\"}"}}
+{"type":"approval/decided","seq":3,"time":1796202180000,"data":{"id":"ask-unpaired-2","outcome":"allowed-once"}}

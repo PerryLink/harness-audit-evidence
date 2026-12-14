@@ -1,0 +1,14 @@
+Schemas, mapping templates, documentation and synthetic sample data in this
+repository are licensed under the Creative Commons Attribution 4.0 International
+License (CC-BY-4.0).
+
+Attribution: "Harness Audit Evidence by PerryLink, CC-BY-4.0."
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (CLI, library, tests and build scripts) is licensed under Apache-2.0; see
+LICENSE. Mapping templates include only standard/control identifiers and short
+original paraphrases; no standard text is reproduced.
+
+Independent and unofficial. Not affiliated with, sponsored by, or endorsed by
+DeepSeek.

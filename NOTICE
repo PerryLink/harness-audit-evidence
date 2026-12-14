@@ -1,0 +1,23 @@
+Harness Audit Evidence
+Copyright 2026 PerryLink
+
+Independent and unofficial. Not affiliated with, sponsored by, or endorsed by
+DeepSeek. DeepSeek and DeepSeek Harness are trademarks of their respective
+owners.
+
+Version 0.1 is an RFC and CLI preview. It is not an audit opinion, certification
+or compliance determination, it is not an enterprise-ready product, and no
+design partner or customer pilot is claimed. No GitHub repository or npm
+publication is created by this preview.
+
+All sample inputs, sample packs, negative fixtures and tests are synthetic.
+Example keys under samples/example-keys are published demo material. They are
+not secrets and must never be used for real evidence packs.
+
+Use the full project name, Harness Audit Evidence, in external communication.
+The `hae` CLI bin name and the `hae/v1` and `hae-source-chain/v1` hash-domain
+labels are technical identifiers, not a separate brand.
+
+Code: Apache-2.0 (LICENSE).
+Schemas, mappings, documentation and synthetic sample data: CC-BY-4.0
+(LICENSE-DATA).

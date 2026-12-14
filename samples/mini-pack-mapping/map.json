@@ -1,0 +1,534 @@
+{
+  "schema_version": "0.1",
+  "standard": "ens-l3",
+  "generated_at": "2026-12-14T00:00:00.000Z",
+  "template": {
+    "file": "mappings/ens-l3.yaml",
+    "title": "等保 2.0 三级 - evidence mapping template",
+    "version": "0.1",
+    "license": "CC-BY-4.0",
+    "attribution": "Harness Audit Evidence by PerryLink, CC-BY-4.0.",
+    "note": "Only control-domain identifiers and short paraphrases are included; no standard text is reproduced. This is an evidence-coverage template, not an audit opinion or certification."
+  },
+  "derived_from": {
+    "pack_id": "hae-synthetic-mini-0001",
+    "generated_at": "2026-12-14T00:00:00.000Z",
+    "manifest_sha256": "sha256:c2c80baf8cf942ff88f0290e450076dfd7a86882063121bc3b44badd718d66ad",
+    "seal_sha256": "sha256:b5d9639dc970c6038595807882a3bf47a4ada3efe8e75ef885510fb5246b8d9e",
+    "evidence_sha256": "sha256:da5593deffde2b4550683c30ec131d9f463782d0a949ce3fb83ade2f39ba490a",
+    "chain_head": "sha256:992ae041682bc0321f64abdd6951b1e096b2c1cc21e1ba9e935f352d912440d5",
+    "record_count": 33
+  },
+  "verification": {
+    "ok": true,
+    "exitCode": 0,
+    "checks": {
+      "manifest": true,
+      "seal": true,
+      "evidence": true,
+      "chain": true,
+      "schema": true,
+      "artifacts": true,
+      "redaction": true,
+      "coverage": true,
+      "sources": null,
+      "signature": true
+    },
+    "signature": {
+      "present": true,
+      "alg": "ed25519",
+      "key_id": "ed25519:sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+      "fingerprint": "sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+      "verified": true,
+      "trust": "embedded-public-key",
+      "note": "A valid signature shows key possession at signing time, not signer identity, non-repudiation or source completeness."
+    },
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "embedded-public-key",
+        "message": "The signature was checked against the public key embedded in the pack. Signer identity is not established; pass --key or pin --fingerprint."
+      }
+    ]
+  },
+  "caveat": "This report maps pack records to template rows. It is evidence coverage only and is not an audit opinion, certification, or compliance determination. A row labelled \"satisfied\" only means that matching evidence records were found for the template row; it is not a compliance result.",
+  "summary": {
+    "controls": 9,
+    "satisfied": 0,
+    "partial": 9,
+    "not_covered": 0,
+    "record_references": 58,
+    "pack_evidence_references": 3
+  },
+  "controls": [
+    {
+      "id": "ENS-L3-AUDIT-01",
+      "title": "Audit records and centralized monitoring",
+      "citation": "等保 2.0 三级 - security computing environment / security audit; security management center / centralized control (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Confirm matching records exist in a verified pack, inspect a sample of record hashes and review coverage gaps for this row.",
+      "expected": "Session, tool, approval or configuration metadata is present and the source coverage is visible.",
+      "gap": "dsh-ee audit covers the control plane only; host activity needs DSH session logs or a host audit log source.",
+      "selectors": [
+        "kind:session|kind:tool|kind:approval|kind:config",
+        "source:dsh-ee|source:dsh-session"
+      ],
+      "coverage": "partial",
+      "matched_records": 27,
+      "evidence_refs": [
+        {
+          "seq": 1,
+          "hash": "sha256:79f97ebe99807ffe75ec7f8e879b5d29f02d901342369d4acdefeaa684e80ffa",
+          "kind": "session",
+          "action": "auth.login",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 2,
+          "hash": "sha256:90ef01c512c08627df2ef851134299d6642165938732a003377bd7033776c841",
+          "kind": "approval",
+          "action": "review.approve",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 3,
+          "hash": "sha256:1968b77e6e39e526e978760c17484c49d5c893b19476231ef0a7e65f92ccb278",
+          "kind": "credential",
+          "action": "connection.credential_set",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 4,
+          "hash": "sha256:a9e07aaf13fad9d424a10e64faf98b84d801f221d1c32b2d2301ec5879325b89",
+          "kind": "upload",
+          "action": "data.upload",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 5,
+          "hash": "sha256:38be7c599e1661beb0ef96fdd5d5d83ce2b8d7828997e59c1d2fe994c7d1cfaa",
+          "kind": "plugin",
+          "action": "package.publish",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 6,
+          "hash": "sha256:17aff22a1c0f58c9be4fc5bc516e52dddcd252ba7d33c9aec8a4fee147c16e94",
+          "kind": "config",
+          "action": "settings.update",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 7,
+          "hash": "sha256:2ec1936d159f89d779af9e5a7556e10398b2dba444ebef0918ff29deaf40f6ad",
+          "kind": "session",
+          "action": "auth.login_failed",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 8,
+          "hash": "sha256:6c32a4b85be92b7264161280215811270ca7967eb0953837d2f8518d193e0ec6",
+          "kind": "config",
+          "action": "token.create",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 9,
+          "hash": "sha256:00542b0d8b802870d4b684652a6e789c46b644ac6327ad9cbfc17ed6370ed773",
+          "kind": "config",
+          "action": "role.update",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 10,
+          "hash": "sha256:d9e7c5ac57f63123b542bf69cea3c70e86fcb0d3bc93644ed8078cb6bd9533e1",
+          "kind": "config",
+          "action": "user.create",
+          "source": "dsh-ee"
+        }
+      ],
+      "evidence_refs_truncated": true,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-AUDIT-02",
+      "title": "Record integrity, retention and anti-tamper evidence",
+      "citation": "等保 2.0 三级 - security audit protection and backup; data backup and recovery (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Recalculate the evidence chain, verify the seal signature, confirm retention_days is present and review the external-anchor and whole-pack deletion gaps.",
+      "expected": "The pack chain, seal and coverage receipt are self-consistent and the retention limit is stated.",
+      "gap": "No WORM storage or external anchor is provided; retention is operator policy and deletion of a whole pack is outside the hash chain.",
+      "selectors": [
+        "pack:verified",
+        "pack:signed",
+        "pack:coverage"
+      ],
+      "coverage": "partial",
+      "matched_records": 0,
+      "evidence_refs": [],
+      "evidence_refs_truncated": false,
+      "pack_evidence": [
+        "seal.json",
+        "seal.json#signature",
+        "coverage.json"
+      ]
+    },
+    {
+      "id": "ENS-L3-IAM-01",
+      "title": "Identity authentication and access control",
+      "citation": "等保 2.0 三级 - identity authentication and access control (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Review authentication and account/token/role records from the dsh-ee control plane and note missing IdP or host-identity sources.",
+      "expected": "Authentication and control-plane account events are present where the source provides them.",
+      "gap": "Covers the dsh-ee control plane only; local single-owner DSH identity, IdP and MFA evidence are not included.",
+      "selectors": [
+        "action_prefix:auth.",
+        "action_prefix:user.|action_prefix:role.|action_prefix:token."
+      ],
+      "coverage": "partial",
+      "matched_records": 5,
+      "evidence_refs": [
+        {
+          "seq": 1,
+          "hash": "sha256:79f97ebe99807ffe75ec7f8e879b5d29f02d901342369d4acdefeaa684e80ffa",
+          "kind": "session",
+          "action": "auth.login",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 7,
+          "hash": "sha256:2ec1936d159f89d779af9e5a7556e10398b2dba444ebef0918ff29deaf40f6ad",
+          "kind": "session",
+          "action": "auth.login_failed",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 8,
+          "hash": "sha256:6c32a4b85be92b7264161280215811270ca7967eb0953837d2f8518d193e0ec6",
+          "kind": "config",
+          "action": "token.create",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 9,
+          "hash": "sha256:00542b0d8b802870d4b684652a6e789c46b644ac6327ad9cbfc17ed6370ed773",
+          "kind": "config",
+          "action": "role.update",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 10,
+          "hash": "sha256:d9e7c5ac57f63123b542bf69cea3c70e86fcb0d3bc93644ed8078cb6bd9533e1",
+          "kind": "config",
+          "action": "user.create",
+          "source": "dsh-ee"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-ACCESS-02",
+      "title": "Approval and separation of duties",
+      "citation": "等保 2.0 三级 - access control (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Pairs approval asked and decided records, checks review.approve control-plane records, and inspects coverage gaps for unpaired events.",
+      "expected": "Approval ask and decision records are present and paired in the evidence window.",
+      "gap": "Shows that an ask/decision pair was recorded, not that a dual-person or mandatory review policy was enforced.",
+      "selectors": [
+        "action:approval.asked",
+        "action:approval.decided|action:review.approve"
+      ],
+      "coverage": "partial",
+      "matched_records": 6,
+      "evidence_refs": [
+        {
+          "seq": 2,
+          "hash": "sha256:90ef01c512c08627df2ef851134299d6642165938732a003377bd7033776c841",
+          "kind": "approval",
+          "action": "review.approve",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 12,
+          "hash": "sha256:5b5a01e5bba508c6ed2b7117ab3165ffb0e214a9a8ac1fa7ef3b39f9dd36aed0",
+          "kind": "approval",
+          "action": "approval.asked",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 13,
+          "hash": "sha256:035447d18edcd1b3ffbce15deee0f8fb46efbeba1d157d9100ef422fc1ac36bd",
+          "kind": "approval",
+          "action": "approval.decided",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 20,
+          "hash": "sha256:0c97d50821ea20af2c0f63d85bf6f2f45ef6aefa6cb1e61c84f097e68aa91260",
+          "kind": "approval",
+          "action": "approval.asked",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 21,
+          "hash": "sha256:9a00aea445a8f86c15fdd50d103f9a1bf6b991b9e90e5240a017f4f096aeeb53",
+          "kind": "approval",
+          "action": "approval.decided",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 27,
+          "hash": "sha256:6c322b87fded8a68eedbd36b0bb21e177abe227e0cab66d27c930cd2f907027f",
+          "kind": "approval",
+          "action": "approval.decided",
+          "source": "dsh-audit-log"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-TOOL-01",
+      "title": "Tool invocation and sandbox evidence",
+      "citation": "等保 2.0 三级 - intrusion prevention and security audit (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Check tool call/result pairing, sandbox mode records and the confidence label on any derived sandbox denial.",
+      "expected": "Tool and sandbox metadata records are present for the evidence window.",
+      "gap": "No dedicated sandbox-denial event; sandbox.denied is derived from a tool/result text marker and cannot show enforcement.",
+      "selectors": [
+        "action:tool.call|action:command.run",
+        "kind:sandbox"
+      ],
+      "coverage": "partial",
+      "matched_records": 7,
+      "evidence_refs": [
+        {
+          "seq": 15,
+          "hash": "sha256:bb00819c321223daa9e4e1078bf4818f4f66dccf20cd2173e92fd8b8e8afa165",
+          "kind": "tool",
+          "action": "tool.call",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 17,
+          "hash": "sha256:aa97da3a0045d2756888a2b64ee778d650c71f32d72f72fc4dc3537bc24422b5",
+          "kind": "sandbox",
+          "action": "sandbox.denied",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 18,
+          "hash": "sha256:a2d6ad9be8dcc0f5b22775268d8f7def9a88fe292593ac1350d4a63d6c2807f0",
+          "kind": "sandbox",
+          "action": "sandbox.mode",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 19,
+          "hash": "sha256:699a5ce60ba9048bf6a2bd368a719f93fb83817919795798c2c4a83d9aaeb9b6",
+          "kind": "tool",
+          "action": "command.run",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 22,
+          "hash": "sha256:3815779544b7f83e2c30e422e98c71508dc2f214f3c5c3a6e61d8d39c502b6a4",
+          "kind": "tool",
+          "action": "tool.call",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 25,
+          "hash": "sha256:c8b73b3d9818ffb6f10d6b9733235202dd122ea76135dc4922d6dcfcf527a803",
+          "kind": "tool",
+          "action": "tool.call",
+          "source": "dsh-audit-log"
+        },
+        {
+          "seq": 33,
+          "hash": "sha256:992ae041682bc0321f64abdd6951b1e096b2c1cc21e1ba9e935f352d912440d5",
+          "kind": "sandbox",
+          "action": "sandbox.policy",
+          "source": "host-snapshot"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-SUPPLY-01",
+      "title": "Plugin and supply-chain change evidence",
+      "citation": "等保 2.0 三级 - supply chain and change management (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Review host snapshot plugin name/version/digest records and dsh-ee package and review actions; confirm the missing installation stream is declared.",
+      "expected": "Point-in-time plugin metadata and control-plane package actions are present.",
+      "gap": "DSH has no installation audit stream in v0.1; host snapshot plugin records and dsh-ee registry actions are point-in-time, not an install log.",
+      "selectors": [
+        "kind:plugin"
+      ],
+      "coverage": "partial",
+      "matched_records": 3,
+      "evidence_refs": [
+        {
+          "seq": 5,
+          "hash": "sha256:38be7c599e1661beb0ef96fdd5d5d83ce2b8d7828997e59c1d2fe994c7d1cfaa",
+          "kind": "plugin",
+          "action": "package.publish",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 28,
+          "hash": "sha256:3a70a2d5c4cd3cb2c8c194b7ac4599caee2baf66da549493e9a53e384d0adace",
+          "kind": "plugin",
+          "action": "plugin.present",
+          "source": "host-snapshot"
+        },
+        {
+          "seq": 29,
+          "hash": "sha256:5d3f95b90f6414f6a5bbf01a5d86b02efb24f06829afe96f865057440f6ec1ca",
+          "kind": "plugin",
+          "action": "plugin.present",
+          "source": "host-snapshot"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-CRED-01",
+      "title": "Credential and key reference evidence",
+      "citation": "等保 2.0 三级 - identity authentication, access control and data protection (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Review credential reference and provider metadata, verify no credential value is stored, and note the missing per-use event stream.",
+      "expected": "Credential reference metadata is present and no secret value is in the pack.",
+      "gap": "Credential values are never collected and per-use events are not available in v0.1.",
+      "selectors": [
+        "kind:credential"
+      ],
+      "coverage": "partial",
+      "matched_records": 3,
+      "evidence_refs": [
+        {
+          "seq": 3,
+          "hash": "sha256:1968b77e6e39e526e978760c17484c49d5c893b19476231ef0a7e65f92ccb278",
+          "kind": "credential",
+          "action": "connection.credential_set",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 30,
+          "hash": "sha256:ac8c50892a92f8f139113305a688ff39fd29235c0a3c65de196a87e605834aaa",
+          "kind": "credential",
+          "action": "credential.ref",
+          "source": "host-snapshot"
+        },
+        {
+          "seq": 31,
+          "hash": "sha256:df2bacc1c08b6c2629fd0d27ba695ff06c74e61e57883754e3f438982b1f9e02",
+          "kind": "credential",
+          "action": "credential.ref",
+          "source": "host-snapshot"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-EGRESS-01",
+      "title": "Data upload and egress evidence",
+      "citation": "等保 2.0 三级 - boundary protection and data confidentiality (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Review declared upload channel and host metadata, session-log delivery records and upload configuration; confirm unknown channels remain declared gaps.",
+      "expected": "Upload configuration and delivery metadata for known channels are present.",
+      "gap": "Only declared upload channels are covered; OS-level egress needs endpoint or network telemetry.",
+      "selectors": [
+        "kind:upload"
+      ],
+      "coverage": "partial",
+      "matched_records": 3,
+      "evidence_refs": [
+        {
+          "seq": 4,
+          "hash": "sha256:a9e07aaf13fad9d424a10e64faf98b84d801f221d1c32b2d2301ec5879325b89",
+          "kind": "upload",
+          "action": "data.upload",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 24,
+          "hash": "sha256:a55f2bd34af66f43b16a05af7774a32748c71e1c280963158c0d2ee488061ea6",
+          "kind": "upload",
+          "action": "upload.delivery-accepted",
+          "source": "dsh-session"
+        },
+        {
+          "seq": 32,
+          "hash": "sha256:6f5bb88d05e8523060de6c82c3db5d887e5ba2f206b87d2bb784cdc64573f05b",
+          "kind": "upload",
+          "action": "upload.config",
+          "source": "host-snapshot"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    },
+    {
+      "id": "ENS-L3-CONFIG-01",
+      "title": "Configuration management and incident handling evidence",
+      "citation": "等保 2.0 三级 - configuration management and incident response (identifier and short paraphrase only)",
+      "evidence_status": "partial",
+      "test": "Review configuration-related records and the coverage gap list; compare the evidence with the operator's policy and SOP outside this tool.",
+      "expected": "Control-plane configuration records and a gap list are present.",
+      "gap": "Provides evidence records and gap reporting only; it does not replace policies, SOPs or incident handling.",
+      "selectors": [
+        "kind:config"
+      ],
+      "coverage": "partial",
+      "matched_records": 4,
+      "evidence_refs": [
+        {
+          "seq": 6,
+          "hash": "sha256:17aff22a1c0f58c9be4fc5bc516e52dddcd252ba7d33c9aec8a4fee147c16e94",
+          "kind": "config",
+          "action": "settings.update",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 8,
+          "hash": "sha256:6c32a4b85be92b7264161280215811270ca7967eb0953837d2f8518d193e0ec6",
+          "kind": "config",
+          "action": "token.create",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 9,
+          "hash": "sha256:00542b0d8b802870d4b684652a6e789c46b644ac6327ad9cbfc17ed6370ed773",
+          "kind": "config",
+          "action": "role.update",
+          "source": "dsh-ee"
+        },
+        {
+          "seq": 10,
+          "hash": "sha256:d9e7c5ac57f63123b542bf69cea3c70e86fcb0d3bc93644ed8078cb6bd9533e1",
+          "kind": "config",
+          "action": "user.create",
+          "source": "dsh-ee"
+        }
+      ],
+      "evidence_refs_truncated": false,
+      "pack_evidence": []
+    }
+  ],
+  "artifacts": {
+    "controls.csv": {
+      "sha256": "sha256:4532296b6685533803b5739453103cf35542b5ea221e546deabd1bb7de2d9bd9",
+      "bytes": 4900
+    },
+    "report.html": {
+      "sha256": "sha256:493a296f9605ec0977531ccaaf231ee59b825bdba39b8809bbaf1ace89a6124a",
+      "bytes": 11873
+    }
+  },
+  "note": "These are derived artifacts and are not covered by the pack seal. The sealed pack remains authoritative. Mapping rows are evidence coverage labels, not compliance results."
+}

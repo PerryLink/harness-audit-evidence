@@ -1,0 +1,51 @@
+{
+  "name": "harness-audit-evidence",
+  "version": "0.1.0",
+  "description": "Verifiable evidence packs for DeepSeek Harness execution logs and control-plane audit records.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "PerryLink",
+  "private": true,
+  "bin": {
+    "hae": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "schema",
+    "mappings",
+    "samples",
+    "scripts",
+    "docs",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "LICENSE-DATA",
+    "NOTICE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/*.mjs src/cli.js bin/hae.mjs",
+    "samples:build": "node scripts/build-samples.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "audit",
+    "evidence",
+    "hash-chain",
+    "ed25519",
+    "siem",
+    "ecs",
+    "opentelemetry",
+    "control-mapping"
+  ]
+}

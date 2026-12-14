@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1",
+  "pack_id": "hae-synthetic-missing-events-0001",
+  "generated_at": "2026-12-14T00:00:00.000Z",
+  "tool": {
+    "name": "harness-audit-evidence",
+    "version": "0.1.0"
+  },
+  "policy": {
+    "content": "none",
+    "zero_content": true,
+    "content_statement": "Only metadata, status fields and SHA-256 digests are collected. Prompts, message bodies, tool arguments/results, command text, credential values and dsh-ee detail values are not copied.",
+    "redaction_policy": "zero-content",
+    "retention_days": 180,
+    "network": "offline"
+  },
+  "signer": {
+    "alg": "ed25519",
+    "key_id": "ed25519:sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+    "fingerprint": "sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+    "identity_established": false,
+    "note": "A valid signature shows that the holder of the signing key signed this pack at signing time. It does not establish the signer identity, prove non-repudiation, or show that source records are complete.",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoXGqdLWS/jPA76FigRc9tmvlBCdq9vDry+QPjsBC1bM=\n-----END PUBLIC KEY-----\n"
+  },
+  "sources": [
+    {
+      "type": "dsh-ee",
+      "path": "../inputs/dsh-ee-audit.json",
+      "sha256": "sha256:5d3b51510cd0c14e23fa28a71707f167cd88faef9367a5490611cbead90df444",
+      "range": {
+        "from": null,
+        "to": null
+      },
+      "records": 10,
+      "chain_head": "sha256:dbbb05885a18f57771a48e1f8424cb8866f7d58a173e30c0f7d6d15b42c28626",
+      "source_records": 10,
+      "status": "included",
+      "source_chain": "not-applicable",
+      "encoding": "utf8"
+    },
+    {
+      "type": "dsh-session",
+      "path": "../inputs/dsh-session-unpaired.jsonl",
+      "sha256": "sha256:5273bbbbcf0c8203de7b339752e6bf218eeb10169847c47ca1c3dc11af9babb9",
+      "range": {
+        "from": null,
+        "to": null
+      },
+      "records": 4,
+      "chain_head": "sha256:47cf484ee78459628caf15dc6b0672dde9e0fbb37362ff2edd29f6771f2af829",
+      "source_records": 4,
+      "status": "included",
+      "source_chain": "not-applicable",
+      "encoding": "utf8"
+    },
+    {
+      "type": "dsh-audit-log",
+      "path": "../inputs/dsh-audit-log.jsonl",
+      "sha256": "sha256:962e685c37263d179094f78a00ed5e1fd5507d2b0446cb84d968857d87cd5625",
+      "range": {
+        "from": null,
+        "to": null
+      },
+      "records": 3,
+      "chain_head": "sha256:51a3167a9b2125cd76589494b18a16b7cef4d9d1f23d179b1a035ad84886a8b0",
+      "source_records": 3,
+      "status": "included",
+      "source_chain": "verified",
+      "encoding": "utf8"
+    },
+    {
+      "type": "host-snapshot",
+      "path": "../inputs/host-snapshot.json",
+      "sha256": "sha256:b34db6aea58e3bd5981cdf4967438f2f17c5a8d1cdfcddcb4ee1f653958f3bf9",
+      "range": {
+        "from": null,
+        "to": null
+      },
+      "records": 6,
+      "chain_head": "sha256:af9f4b84bc626bbd07e3590933c078f593ade7e9f59a00b0c9b56013bcbc19c3",
+      "source_records": 6,
+      "status": "included",
+      "source_chain": "not-applicable",
+      "encoding": "utf8"
+    }
+  ],
+  "artifacts": {
+    "evidence.jsonl": {
+      "sha256": "sha256:4a0a77b54d8d900e03bfff04906f4bf22d436b7f881061fce578c7998c60233d",
+      "bytes": 16834
+    },
+    "redaction.json": {
+      "sha256": "sha256:011809f72db647ffe03cbf1f2839cf2195f491fb294f689b74052b2b28727523",
+      "bytes": 765
+    },
+    "coverage.json": {
+      "sha256": "sha256:ad8947e9ffa79097aeafd74aee2eb81e01806b32c1b85ba49363e3a4abf45c07",
+      "bytes": 7540
+    }
+  },
+  "derived_from": null
+}

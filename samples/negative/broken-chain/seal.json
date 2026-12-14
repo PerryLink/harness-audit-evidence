@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1",
+  "pack_id": "hae-synthetic-mini-0001",
+  "record_count": 33,
+  "chain_head": "sha256:992ae041682bc0321f64abdd6951b1e096b2c1cc21e1ba9e935f352d912440d5",
+  "merkle_root": "sha256:e4b6439e4749f8d46680c1f95923c00e5364a0173431700d6b37e6d9aa7625c0",
+  "manifest_sha256": "sha256:c2c80baf8cf942ff88f0290e450076dfd7a86882063121bc3b44badd718d66ad",
+  "created_at": "2026-12-14T00:00:00.000Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "ed25519:sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+    "fingerprint": "sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+    "signed_fields": [
+      "pack_id",
+      "schema_version",
+      "record_count",
+      "chain_head",
+      "manifest_sha256",
+      "created_at"
+    ],
+    "signed_payload": "sha256:19ccfcc8604c7f08a61d44e4c4610873c482681836b1ac48a9e44fe4c6bdecc7",
+    "value": "SyQ25BypYL72h2eDSWA0gkEwTkAHBIW3ZGmNidkerFgM2gN6n1FGFo5gn9JJG6mjmhChouUKItFOld3JmN/gDA==",
+    "note": "Signature covers the canonical seal payload. It shows possession of the local signing key at signing time; it does not establish signer identity or non-repudiation."
+  }
+}

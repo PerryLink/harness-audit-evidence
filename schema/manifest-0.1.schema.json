@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/harness-audit-evidence/schema/manifest-0.1.schema.json",
+  "title": "Harness Audit Evidence manifest 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_id", "generated_at", "tool", "policy", "signer", "sources", "artifacts", "derived_from"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "pack_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content", "zero_content", "redaction_policy", "retention_days"],
+      "properties": {
+        "content": { "const": "none" },
+        "zero_content": { "const": true },
+        "content_statement": { "type": "string" },
+        "redaction_policy": { "type": "string" },
+        "retention_days": { "type": "integer", "minimum": 1 },
+        "network": { "const": "offline" }
+      }
+    },
+    "signer": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alg", "key_id", "fingerprint", "identity_established"],
+          "properties": {
+            "alg": { "enum": ["ed25519", "hmac-sha256"] },
+            "key_id": { "type": "string" },
+            "fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "public_key": { "type": "string" },
+            "identity_established": { "const": false },
+            "note": { "type": "string" }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "alg": { "const": "ed25519" } }, "required": ["alg"] },
+              "then": { "required": ["public_key"] }
+            }
+          ]
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "sha256", "range", "records", "chain_head", "source_records", "status"],
+        "properties": {
+          "type": { "enum": ["dsh-session", "dsh-ee", "dsh-audit-log", "host-snapshot"] },
+          "path": { "type": "string" },
+          "sha256": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            ]
+          },
+          "range": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "anyOf": [{ "type": "null" }, { "type": "string", "format": "date-time" }] },
+              "to": { "anyOf": [{ "type": "null" }, { "type": "string", "format": "date-time" }] }
+            }
+          },
+          "records": { "type": "integer", "minimum": 0 },
+          "chain_head": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            ]
+          },
+          "source_records": { "type": "integer", "minimum": 0 },
+          "status": { "enum": ["included", "missing"] },
+          "source_chain": { "type": "string" },
+          "encoding": { "enum": ["utf8", "zstd", null] }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["evidence.jsonl", "redaction.json", "coverage.json"],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "bytes"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "derived_from": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pack_id", "manifest_sha256", "seal_sha256", "evidence_sha256", "chain_head", "record_count"],
+          "properties": {
+            "pack_id": { "type": "string" },
+            "generated_at": { "type": "string", "format": "date-time" },
+            "manifest_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "seal_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "evidence_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "chain_head": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "record_count": { "type": "integer", "minimum": 0 },
+            "redaction": {
+              "type": "object",
+              "properties": { "policy_id": { "type": "string" } }
+            },
+            "note": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{"type":"session","version":4,"id":"sess-synthetic-001","createdAt":1796115600000,"cwd":"SYNTHETIC-CWD-DO-NOT-COPY","isSeeded":false,"delegationDepth":0,"agentPreset":"SYNTHETIC-AGENT-PRESET-DO-NOT-COPY"}
+{"type":"approval/asked","seq":1,"time":1796115660000,"data":{"id":"ask-1","toolName":"bash","callId":"call-1","reason":"SYNTHETIC-APPROVAL-REASON-DO-NOT-COPY"}}
+{"type":"approval/decided","seq":2,"time":1796115665000,"data":{"id":"ask-1","outcome":"allowed-once"}}
+{"type":"approval/policy","seq":3,"time":1796115670000,"data":{"policy":"ask"}}
+{"type":"tool/call","seq":4,"time":1796115720000,"data":{"turn":1,"step":1,"callId":"call-1","name":"bash","arguments":"{\"command\":\"echo SYNTHETIC-ARGUMENTS-DO-NOT-COPY\"}"}}
+{"type":"tool/result","seq":5,"time":1796115722000,"surfaceOp":"append","data":{"turn":1,"step":1,"message":{"role":"tool","id":"msg-tool-1","toolCallId":"call-1","source":{"kind":"tool","callId":"call-1"},"content":[{"type":"text","text":"SYNTHETIC-RESULT-DO-NOT-COPY [sandbox: file access denied under workspace-write mode]"}]}}}
+{"type":"sandbox/mode","seq":6,"time":1796115723000,"data":{"mode":"workspace-write"}}
+{"type":"command/run","seq":7,"time":1796115724000,"data":{"commandId":"cmd-1","name":"echo","args":"SYNTHETIC-COMMAND-DO-NOT-COPY","source":{"kind":"user"}}}
+{"type":"approval/asked","seq":8,"time":1796115780000,"data":{"id":"ask-2","toolName":"write","callId":"call-2","reason":"SYNTHETIC-APPROVAL-REASON-DO-NOT-COPY"}}
+{"type":"approval/decided","seq":9,"time":1796115784000,"data":{"id":"ask-2","outcome":"rejected"}}
+{"type":"tool/call","seq":10,"time":1796115840000,"data":{"turn":2,"step":1,"callId":"call-2","name":"write","arguments":"{\"path\":\"synthetic-file.txt\",\"text\":\"SYNTHETIC-ARGUMENTS-DO-NOT-COPY\"}"}}
+{"type":"tool/result","seq":11,"time":1796115842000,"surfaceOp":"append","data":{"turn":2,"step":1,"message":{"role":"tool","id":"msg-tool-2","toolCallId":"call-2","source":{"kind":"tool","callId":"call-2"},"content":[{"type":"text","text":"SYNTHETIC-RESULT-DO-NOT-COPY"}]}}}
+{"type":"session-log-deepseek/delivery-accepted","seq":12,"time":1796115900000,"data":{"sessionId":"sess-synthetic-001","sessionFormatVersion":4,"throughSeq":11}}
+{"type":"user/message","seq":13,"time":1796115960000,"surfaceOp":"append","data":{"id":"msg-user-1","role":"user","content":[{"type":"text","text":"SYNTHETIC-PROMPT-DO-NOT-COPY"}],"source":{"kind":"user"}}}

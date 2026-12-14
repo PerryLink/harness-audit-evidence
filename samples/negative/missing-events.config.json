@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "pack_dir": "missing-events",
+  "sources": [
+    {
+      "type": "dsh-ee",
+      "path": "../inputs/dsh-ee-audit.json",
+      "labels": ["synthetic"]
+    },
+    {
+      "type": "dsh-session",
+      "path": "../inputs/dsh-session-unpaired.jsonl",
+      "labels": ["synthetic"]
+    },
+    {
+      "type": "dsh-audit-log",
+      "path": "../inputs/dsh-audit-log.jsonl",
+      "labels": ["synthetic"]
+    },
+    {
+      "type": "host-snapshot",
+      "path": "../inputs/host-snapshot.json",
+      "labels": ["synthetic"]
+    }
+  ],
+  "key": {
+    "alg": "ed25519",
+    "private_key": "../example-keys/ed25519.private.pem",
+    "public_key": "../example-keys/ed25519.public.pem",
+    "key_id": "ed25519:sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e",
+    "fingerprint": "sha256:de5956c6645b0f1947f558efbec17b4282665f54b926272d2274577f849e487e"
+  },
+  "retention": {
+    "days": 180
+  },
+  "redaction": {
+    "policy": "default"
+  },
+  "network": "offline"
+}

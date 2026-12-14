@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "captured_at": "2026-12-01T11:00:00.000Z",
+  "note": "Synthetic point-in-time DSH_HOME profile snapshot. No credential value, real path or customer data.",
+  "slice": "DSH_HOME profile snapshot (synthetic)",
+  "config": {
+    "profile": "SYNTHETIC-PROFILE-DO-NOT-COPY"
+  },
+  "plugins": [
+    {
+      "name": "dsh-example-plugin",
+      "version": "0.1.0",
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "name": "dsh-another-plugin",
+      "version": "2.3.4",
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "credentials": [
+    {
+      "ref": "cred:example-provider",
+      "provider": "example-provider",
+      "value": "SYNTHETIC-CREDENTIAL-SECRET-DO-NOT-COPY"
+    },
+    {
+      "ref": "cred:example-secondary",
+      "provider": "example-secondary"
+    }
+  ],
+  "upload": {
+    "channels": [
+      {
+        "channel": "session-log-deepseek",
+        "enabled": true,
+        "host": "synthetic.invalid"
+      }
+    ],
+    "otel_mode": "DISABLED"
+  },
+  "sandbox": {
+    "default_mode": "workspace-write"
+  }
+}

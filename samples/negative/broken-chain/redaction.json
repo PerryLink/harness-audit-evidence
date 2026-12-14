@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1",
+  "pack_id": "hae-synthetic-mini-0001",
+  "generated_at": "2026-12-14T00:00:00.000Z",
+  "policy": {
+    "id": "zero-content",
+    "description": "Ingest-time zero-content policy: only metadata, status fields and SHA-256 digests are collected."
+  },
+  "content": "none",
+  "zero_content": true,
+  "labels": {
+    "synthetic": 33
+  },
+  "counts": {
+    "records": 33,
+    "redacted_records": 0,
+    "fields_removed": 0,
+    "fields_hashed": 0,
+    "policy_markers_added": 33
+  },
+  "applied_rules": [],
+  "salt": null,
+  "note": "This receipt records policy application metadata and counts only. It contains no removed values. Post-hoc redaction is a separate operation that creates a new pack and does not modify this pack."
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": "0.1",
+  "pack_id": "hae-synthetic-missing-events-0001",
+  "generated_at": "2026-12-14T00:00:00.000Z",
+  "range": {
+    "from": null,
+    "to": null
+  },
+  "counts": {
+    "records": 23,
+    "sources": 4,
+    "included_sources": 4,
+    "missing_sources": 0,
+    "gaps": 3
+  },
+  "kinds": {
+    "session": 3,
+    "approval": 4,
+    "credential": 3,
+    "upload": 2,
+    "plugin": 3,
+    "config": 4,
+    "tool": 3,
+    "sandbox": 1
+  },
+  "confidence": {
+    "native": 23,
+    "derived": 0,
+    "note": "Derived means a field was inferred from a documented source pattern and is labelled confidence \"derived\"."
+  },
+  "sources": [
+    {
+      "type": "dsh-ee",
+      "path": "../inputs/dsh-ee-audit.json",
+      "status": "included",
+      "sha256": "sha256:5d3b51510cd0c14e23fa28a71707f167cd88faef9367a5490611cbead90df444",
+      "labels": [
+        "synthetic"
+      ],
+      "records": 10,
+      "source_records": 10,
+      "chain_head": "sha256:dbbb05885a18f57771a48e1f8424cb8866f7d58a173e30c0f7d6d15b42c28626",
+      "source_chain": "not-applicable",
+      "encoding": "utf8",
+      "notes": [
+        "The dsh-ee control-plane audit adapter reads only the documented HTTP API shape; it never connects to the database.",
+        "IP address, client string, token id, target value and detail values are not copied into records; target and detail are hashed."
+      ],
+      "unmapped_actions": {}
+    },
+    {
+      "type": "dsh-session",
+      "path": "../inputs/dsh-session-unpaired.jsonl",
+      "status": "included",
+      "sha256": "sha256:5273bbbbcf0c8203de7b339752e6bf218eeb10169847c47ca1c3dc11af9babb9",
+      "labels": [
+        "synthetic"
+      ],
+      "records": 4,
+      "source_records": 4,
+      "chain_head": "sha256:47cf484ee78459628caf15dc6b0672dde9e0fbb37362ff2edd29f6771f2af829",
+      "source_chain": "not-applicable",
+      "encoding": "utf8",
+      "notes": [
+        "DSH session format generation 4 is required. Events use the type/seq/time/data envelope; top-level legacy fields are accepted only as a fallback.",
+        "Only the audit-oriented DSH session event types are normalized. Other event types are counted and not copied.",
+        "Approval reasons, tool arguments, tool results, command arguments and message content are never copied; only their SHA-256 digest is recorded where present.",
+        "sandbox.denied records are derived from a tool/result text marker and carry confidence \"derived\"."
+      ],
+      "skipped_event_types": {},
+      "session_header": {
+        "line": 1,
+        "version": 4,
+        "session_id": "sess-synthetic-unpaired"
+      }
+    },
+    {
+      "type": "dsh-audit-log",
+      "path": "../inputs/dsh-audit-log.jsonl",
+      "status": "included",
+      "sha256": "sha256:962e685c37263d179094f78a00ed5e1fd5507d2b0446cb84d968857d87cd5625",
+      "labels": [
+        "synthetic"
+      ],
+      "records": 3,
+      "source_records": 3,
+      "chain_head": "sha256:51a3167a9b2125cd76589494b18a16b7cef4d9d1f23d179b1a035ad84886a8b0",
+      "source_chain": "verified",
+      "encoding": "utf8",
+      "notes": [
+        "Source-chain verification follows the documented synthetic v1 fixture format (hae-source-chain/v1). Confirm the hash algorithm against the chosen dsh-audit-log release before connecting real logs.",
+        "The source chain starts at a null genesis pointer."
+      ],
+      "unmapped_kinds": {},
+      "source_anchor": null
+    },
+    {
+      "type": "host-snapshot",
+      "path": "../inputs/host-snapshot.json",
+      "status": "included",
+      "sha256": "sha256:b34db6aea58e3bd5981cdf4967438f2f17c5a8d1cdfcddcb4ee1f653958f3bf9",
+      "labels": [
+        "synthetic"
+      ],
+      "records": 6,
+      "source_records": 6,
+      "chain_head": "sha256:af9f4b84bc626bbd07e3590933c078f593ade7e9f59a00b0c9b56013bcbc19c3",
+      "source_chain": "not-applicable",
+      "encoding": "utf8",
+      "notes": [
+        "Host snapshot records are point-in-time configuration observations, not installation or credential-use events.",
+        "Only plugin name/version/digest, credential references, upload switches and sandbox defaults are copied. No credential value or file content is read.",
+        "No snapshot diff is computed in v0.1."
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "code": "approval-without-decision",
+      "source": "dsh-session",
+      "count": 1,
+      "lines": [
+        2
+      ],
+      "detail": "Approval asked event without a matching approval/decided record in the same session."
+    },
+    {
+      "code": "approval-decision-without-ask",
+      "source": "dsh-session",
+      "count": 1,
+      "lines": [
+        4
+      ],
+      "detail": "Approval decided event without a matching approval/asked record in the same session."
+    },
+    {
+      "code": "tool-call-without-result",
+      "source": "dsh-session",
+      "count": 1,
+      "lines": [
+        3
+      ],
+      "detail": "Tool call without a matching tool/result record in the same session."
+    }
+  ],
+  "not_collected": [
+    "user and assistant message text",
+    "prompt and request bodies",
+    "tool arguments and tool result text",
+    "command text and slash-command arguments",
+    "approval reasons (only a SHA-256 digest is recorded when present)",
+    "DSH session header cwd and agentPreset fields",
+    "dsh-ee detail values and target values",
+    "credential values and secret material",
+    "IP address and client strings from dsh-ee audit pages",
+    "raw source files and their paths (only configured path references are recorded)"
+  ],
+  "limitations": [
+    "The dsh-ee audit source covers the control plane only; host activity needs DSH session logs or a host audit log source.",
+    "dsh-audit-log covers only code that appends to that log; it is not a complete host audit by itself.",
+    "DSH session logs may not contain plugin-installation or per-credential-use events; those gaps are not inferred.",
+    "There is no dedicated sandbox-denial event in the session source; sandbox.denied is derived from a tool/result text marker and is marked confidence \"derived\".",
+    "OS-level egress, endpoint telemetry and IdP evidence are outside v0.1.",
+    "Host snapshot records are point-in-time observations; v0.1 does not compute a snapshot diff.",
+    "The dsh-ee adapter reads a saved audit.view response file in this preview; it does not perform live HTTP pagination or token handling.",
+    "DSH session logs must be format generation 4 JSONL, plain or concatenated Zstandard frames; older generations are rejected rather than reinterpreted.",
+    "Only the documented audit-oriented session event types are mapped; other event types are counted as coverage gaps.",
+    "Daily retention segments, tombstones and external anchors are described in docs/RETENTION.md but are not implemented in the v0.1 pack format.",
+    "No WORM storage or external anchor is provided. Retention is operator policy; truncation of the evidence file is reported as a verification failure.",
+    "A local signature shows key possession at signing time only. Signer identity needs a customer PKI/process or a pinned public key.",
+    "Redaction and hashing are best-effort metadata policies, not data-loss-prevention products.",
+    "Control mapping reports evidence coverage only; they are not audit opinions, certifications, or compliance determinations."
+  ],
+  "note": "Coverage describes what this pack contains and what it does not. It is not a completeness score and does not establish that all activity was captured."
+}

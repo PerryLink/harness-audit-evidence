@@ -1,0 +1,169 @@
+{
+  "synthetic": true,
+  "note": "Synthetic dsh-ee control-plane audit page shaped like GET /api/admin/audit. No real users, hosts, tokens or customer data. Sensitive fields are intentionally present in this input to show that Harness Audit Evidence never copies them into a pack.",
+  "logs": [
+    {
+      "id": 101,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "auth.login",
+      "target": "console",
+      "detail": {
+        "method": "password",
+        "note": "SYNTHETIC-DETAIL-SECRET-DO-NOT-COPY",
+        "token": "SYNTHETIC-TOKEN-DO-NOT-COPY"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": "tok-synthetic-001",
+      "client": "SYNTHETIC-CLIENT-DO-NOT-COPY",
+      "created_at": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": 102,
+      "actor_id": "u-synthetic-reviewer",
+      "actor_name": "Synthetic Reviewer",
+      "action": "review.approve",
+      "target": "SYNTHETIC-TARGET-DO-NOT-COPY",
+      "detail": {
+        "package": "dsh-example-plugin",
+        "version": "0.1.0",
+        "reason": "SYNTHETIC-REVIEW-REASON-DO-NOT-COPY"
+      },
+      "ip": "203.0.113.11",
+      "via": "web",
+      "token_id": null,
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:05:00.000Z"
+    },
+    {
+      "id": 103,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "connection.credential_set",
+      "target": "cred:example-provider",
+      "detail": {
+        "provider": "example-provider",
+        "credential_ref": "cred:example-provider",
+        "secret": "SYNTHETIC-CREDENTIAL-SECRET-DO-NOT-COPY"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": "tok-synthetic-001",
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:10:00.000Z"
+    },
+    {
+      "id": 104,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "data.upload",
+      "target": "session-log-deepseek",
+      "detail": {
+        "channel": "session-log-deepseek",
+        "bytes": 12345,
+        "note": "SYNTHETIC-DETAIL-SECRET-DO-NOT-COPY"
+      },
+      "ip": "203.0.113.10",
+      "via": "agent",
+      "token_id": "tok-synthetic-002",
+      "client": "synthetic-agent/1.0",
+      "created_at": "2026-12-01T08:15:00.000Z"
+    },
+    {
+      "id": 105,
+      "actor_id": "u-synthetic-publisher",
+      "actor_name": "Synthetic Publisher",
+      "action": "package.publish",
+      "target": "dsh-example-plugin@0.1.0",
+      "detail": {
+        "package": "dsh-example-plugin",
+        "version": "0.1.0"
+      },
+      "ip": "203.0.113.12",
+      "via": "token",
+      "token_id": "tok-synthetic-003",
+      "client": "synthetic-ci/1.0",
+      "created_at": "2026-12-01T08:20:00.000Z"
+    },
+    {
+      "id": 106,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "settings.update",
+      "target": "telemetry",
+      "detail": {
+        "setting": "otel.mode",
+        "value": "DISABLED"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": null,
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:25:00.000Z"
+    },
+    {
+      "id": 107,
+      "actor_id": "u-synthetic-unknown",
+      "actor_name": "Synthetic Unknown",
+      "action": "auth.login_failed",
+      "target": "console",
+      "detail": {
+        "reason": "SYNTHETIC-FAILURE-REASON-DO-NOT-COPY"
+      },
+      "ip": "203.0.113.99",
+      "via": "token",
+      "token_id": "tok-synthetic-expired",
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:30:00.000Z"
+    },
+    {
+      "id": 108,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "token.create",
+      "target": "tok-synthetic-004",
+      "detail": {
+        "name": "synthetic-token",
+        "scope": "audit.view"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": null,
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:35:00.000Z"
+    },
+    {
+      "id": 109,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "role.update",
+      "target": "role:synthetic-auditor",
+      "detail": {
+        "role": "synthetic-auditor",
+        "permission": "audit.view"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": null,
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:40:00.000Z"
+    },
+    {
+      "id": 110,
+      "actor_id": "u-synthetic-admin",
+      "actor_name": "Synthetic Admin",
+      "action": "user.create",
+      "target": "u-synthetic-auditor",
+      "detail": {
+        "username": "synthetic-auditor",
+        "email": "SYNTHETIC-EMAIL-DO-NOT-COPY@example.invalid"
+      },
+      "ip": "203.0.113.10",
+      "via": "web",
+      "token_id": null,
+      "client": "synthetic-browser/1.0",
+      "created_at": "2026-12-01T08:45:00.000Z"
+    }
+  ]
+}

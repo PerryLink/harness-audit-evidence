@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/harness-audit-evidence/schema/coverage-0.1.schema.json",
+  "title": "Harness Audit Evidence coverage 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_id", "generated_at", "range", "counts", "kinds", "confidence", "sources", "gaps", "not_collected", "limitations", "note"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "pack_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "anyOf": [{ "type": "null" }, { "type": "string", "format": "date-time" }] },
+        "to": { "anyOf": [{ "type": "null" }, { "type": "string", "format": "date-time" }] }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records", "sources", "included_sources", "missing_sources", "gaps"],
+      "properties": {
+        "records": { "type": "integer", "minimum": 0 },
+        "sources": { "type": "integer", "minimum": 0 },
+        "included_sources": { "type": "integer", "minimum": 0 },
+        "missing_sources": { "type": "integer", "minimum": 0 },
+        "gaps": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["native", "derived", "note"],
+      "properties": {
+        "native": { "type": "integer", "minimum": 0 },
+        "derived": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "status", "sha256", "labels", "records", "source_records", "chain_head", "source_chain"],
+        "properties": {
+          "type": { "enum": ["dsh-session", "dsh-ee", "dsh-audit-log", "host-snapshot"] },
+          "path": { "type": "string" },
+          "status": { "enum": ["included", "missing"] },
+          "sha256": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            ]
+          },
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "records": { "type": "integer", "minimum": 0 },
+          "source_records": { "type": "integer", "minimum": 0 },
+          "chain_head": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            ]
+          },
+          "source_chain": { "type": "string" },
+          "encoding": { "enum": ["utf8", "zstd"] },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "skipped_event_types": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "unmapped_actions": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "unmapped_kinds": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "source_anchor": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            ]
+          },
+          "session_header": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "line": { "type": "integer" },
+                  "version": { "type": ["integer", "string", "null"] },
+                  "session_id": { "type": ["string", "null"] }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["code", "source", "detail"],
+        "properties": {
+          "code": { "type": "string" },
+          "source": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 },
+          "lines": { "type": "array", "items": { "type": "integer" } },
+          "event_type": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "not_collected": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "note": { "type": "string" }
+  }
+}

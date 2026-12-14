@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/harness-audit-evidence/schema/evidence-0.1.schema.json",
+  "title": "Harness Audit Evidence normalized event 0.1",
+  "description": "One canonical JSON line in evidence.jsonl. Metadata and SHA-256 digests only; no prompt, tool argument/result, credential value or dsh-ee detail value is stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "seq", "ts", "observed_at", "source", "source_ref", "kind", "action", "labels", "redactions", "prev", "hash"],
+  "properties": {
+    "v": { "const": "0.1" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "ts": { "type": "string", "format": "date-time" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "source": { "enum": ["dsh-session", "dsh-ee", "dsh-audit-log", "host-snapshot"] },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "path": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "pointer": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "kind": { "enum": ["session", "approval", "tool", "sandbox", "plugin", "credential", "upload", "config"] },
+    "action": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "via": { "enum": ["web", "token", "agent", "system"] }
+      }
+    },
+    "session_id": { "type": "string" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "call_id": { "type": "string" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asked_id": { "type": "string" },
+        "policy": { "type": "string" }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string" },
+        "denied": { "type": "boolean" },
+        "confidence": { "enum": ["native", "derived"] }
+      }
+    },
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "digest": { "type": "string" }
+      }
+    },
+    "credential": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string" },
+        "provider": { "type": "string" }
+      }
+    },
+    "upload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channel": { "type": "string" },
+        "host": { "type": "string" },
+        "through_seq": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "otel_mode": { "type": "string" }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shell": { "type": "string" },
+        "exit_code": { "type": "integer" },
+        "name": { "type": "string" },
+        "source": { "type": "string" },
+        "command_id": { "type": "string" }
+      }
+    },
+    "source_seq": { "type": "integer", "minimum": 0 },
+    "detail_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "target_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "labels": { "type": "array", "items": { "type": "string" } },
+    "redactions": { "type": "array", "items": { "type": "string" } },
+    "prev": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      ]
+    },
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}
